@@ -155,3 +155,41 @@ $RECYCLE.BIN/
 # Mac desktop service store files
 .DS_Store
 MFCApplication1/MFCApplication1/stdafx.cpp.bak
+
+# =========================
+# Windows Driver Development
+# =========================
+
+# Driver build outputs
+*.sys
+*.pdb
+*.inf
+*.cat
+*.cer
+*.pvk
+
+# WDK build files
+objfre*/
+objchk*/
+buildfre*/
+buildchk*/
+*.wrn
+*.err
+build.log
+build*.log
+
+# Driver Verifier
+*.dmp
+MEMORY.DMP
+
+# Visual Studio driver project files
+*.vcxproj.user
+*.vcxproj.filters
+Win32/
+ARM/
+ARM64/
+
+# Test signing certificates (keep templates, ignore actual certs)
+TestCert.cer
+TestCert.pvk
+*.pfx
