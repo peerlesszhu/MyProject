@@ -1,0 +1,36 @@
+#
+# SOURCES文件 - Windows Driver Kit构建配置
+#
+
+TARGETNAME=ProcessNotify
+TARGETTYPE=DRIVER
+DRIVERTYPE=WDM
+
+# 指定驱动入口点
+DRIVERENTRY=DriverEntry
+
+# 源文件列表
+SOURCES=ProcessNotify.c
+
+# 包含目录
+INCLUDES=$(DDK_INC_PATH)
+
+# 目标平台
+_NT_TARGET_VERSION=$(_NT_TARGET_VERSION_WIN7)
+TARGETPATH=obj
+
+# C运行时库选项
+USE_MSVCRT=1
+
+# 警告级别
+MSC_WARNING_LEVEL=/W4 /WX
+
+# 预处理器定义
+C_DEFINES=$(C_DEFINES) -D_X86_=1 -Di386=1 -DSTD_CALL -DCONDITION_HANDLING=1 \
+          -DNT_UP=1 -DNT_INST=0 -DWIN32=100 -D_NT1X_=100 -DWINNT=1 \
+          -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -D_WIN32_IE=0x0800 \
+          -DWIN32_LEAN_AND_MEAN=1 -DDEVL=1 -DNDEBUG -D_DLL=1
+
+# 链接库
+TARGETLIBS=$(DDK_LIB_PATH)\ntoskrnl.lib \
+           $(DDK_LIB_PATH)\hal.lib
